@@ -1,0 +1,18 @@
+[package]
+name = "kiln"
+version = "0.1.0"
+edition = "2021"
+description = "A from-scratch LLM inference engine: loads Hugging Face Llama/Qwen checkpoints and runs them on CPU with hand-written SIMD kernels. Zero dependencies."
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.test]
+opt-level = 3
