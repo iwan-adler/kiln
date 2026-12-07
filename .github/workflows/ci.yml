@@ -1,0 +1,12 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release
+      - run: KILN_NO_SIMD=1 cargo test --release   # scalar fallback must agree too
+      - run: cargo clippy --release -- -D warnings
+        continue-on-error: true
